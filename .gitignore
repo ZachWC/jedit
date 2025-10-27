@@ -1,0 +1,38 @@
+# Build outputs
+build/
+dist/
+
+# IDE files
+*.iml
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+
+# Compiled class files
+*.class
+
+# Libraries (these should be downloaded by Ivy)
+lib/
+
+# JARs and archives
+*.jar
+*.war
+*.ear
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Generated settings (user-specific)
+settings/
+
+# Temporary files
+*.tmp
+*.bak
+*~
