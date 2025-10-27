@@ -217,6 +217,13 @@ public class TextAreaOptionPane extends AbstractOptionPane
 			jEdit.getColorProperty("view.pageBreaksColor")),
 			GridBagConstraints.VERTICAL);
 
+		/* Notepad-style lines */
+		notepadStyle = new JCheckBox(jEdit.getProperty("options.textarea.notepadStyle"));
+		notepadStyle.setSelected(jEdit.getBooleanProperty("view.notepadStyle"));
+		addComponent(notepadStyle, notepadStyleColor = new ColorWellButton(
+			jEdit.getColorProperty("view.notepadStyleColor")),
+			GridBagConstraints.VERTICAL);
+
 		addSeparator();
 
 		/* Electric borders */
@@ -286,6 +293,8 @@ public class TextAreaOptionPane extends AbstractOptionPane
 			wrapGuideColor.getSelectedColor());
 		jEdit.setBooleanProperty("view.pageBreaks", pageBreaks.isSelected());
 		jEdit.setColorProperty("view.pageBreaksColor", pageBreaksColor.getSelectedColor());
+		jEdit.setBooleanProperty("view.notepadStyle", notepadStyle.isSelected());
+		jEdit.setColorProperty("view.notepadStyleColor", notepadStyleColor.getSelectedColor());
 		
 		jEdit.setIntegerProperty("view.electricBorders",electricBorders
 			.isSelected() ? 3 : 0);
@@ -324,6 +333,8 @@ public class TextAreaOptionPane extends AbstractOptionPane
 	private ColorWellButton wrapGuideColor;
 	private JCheckBox pageBreaks;
 	private ColorWellButton pageBreaksColor;
+	private JCheckBox notepadStyle;
+	private ColorWellButton notepadStyleColor;
 	private JCheckBox electricBorders;
 	private JComboBox<String> antiAlias;
 	private JCheckBox fracFontMetrics;

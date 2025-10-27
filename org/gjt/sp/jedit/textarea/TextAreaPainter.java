@@ -612,6 +612,46 @@ public class TextAreaPainter extends JComponent implements TabExpander
 		repaint();
 	} //}}}
 
+	//{{{ getNotepadStyleColor() method
+	/**
+	 * Returns the notepad style line color.
+	 */
+	public final Color getNotepadStyleColor()
+	{
+		return notepadStyleColor;
+	} //}}}
+
+	//{{{ setNotepadStyleColor() method
+	/**
+	 * Sets the notepad style line color.
+	 * @param notepadStyleColor The notepad style line color
+	 */
+	public final void setNotepadStyleColor(Color notepadStyleColor)
+	{
+		this.notepadStyleColor = notepadStyleColor;
+		repaint();
+	} //}}}
+
+	//{{{ isNotepadStyleEnabled() method
+	/**
+	 * Returns true if notepad style is enabled, false otherwise.
+	 */
+	public final boolean isNotepadStyleEnabled()
+	{
+		return notepadStyle;
+	} //}}}
+
+	//{{{ setNotepadStyleEnabled() method
+	/**
+	 * Enables or disables notepad style (lines under text).
+	 * @param notepadStyle True if notepad style should be enabled, false otherwise
+	 */
+	public final void setNotepadStyleEnabled(boolean notepadStyle)
+	{
+		this.notepadStyle = notepadStyle;
+		repaint();
+	} //}}}
+
 	//{{{ getFoldLineStyle() method
 	/**
 	 * Returns the fold line style. The first element is the style for
@@ -979,6 +1019,8 @@ public class TextAreaPainter extends JComponent implements TabExpander
 	boolean structureHighlight;
 	boolean eolMarkers;
 	boolean wrapGuide;
+	boolean notepadStyle;
+	Color notepadStyleColor;
 	AntiAlias antiAlias;
 	boolean fracFontMetrics;
 	RenderingHints renderingHints;
@@ -1016,6 +1058,7 @@ public class TextAreaPainter extends JComponent implements TabExpander
 		addExtension(LINE_BACKGROUND_LAYER,new PaintLineBackground());
 		addExtension(SELECTION_LAYER,new PaintSelection());
 		addExtension(WRAP_GUIDE_LAYER,new PaintWrapGuide());
+		addExtension(BELOW_MOST_EXTENSIONS_LAYER,new PaintNotepadLines());
 		addExtension(BRACKET_HIGHLIGHT_LAYER,new StructureMatcher
 			.Highlight(textArea));
 		addExtension(TEXT_LAYER,new PaintText());
@@ -1505,6 +1548,27 @@ public class TextAreaPainter extends JComponent implements TabExpander
 					gfx.drawLine(caretX, y + charOffset, caretX,
 							 y + charOffset + charHeight - 1);
 			}
+		}
+	} //}}}
+
+	//{{{ PaintNotepadLines class
+	private class PaintNotepadLines extends TextAreaExtension
+	{
+		@Override
+		public void paintValidLine(Graphics2D gfx, int screenLine,
+			int physicalLine, int start, int end, int y)
+		{
+			if(!isNotepadStyleEnabled())
+				return;
+
+			Color lineColor = getNotepadStyleColor();
+			if(lineColor == null)
+				lineColor = new Color(0x87CEEB); // Default sky blue
+
+			gfx.setColor(lineColor);
+			int lineHeight = getLineHeight();
+			int lineY = y + lineHeight - 1; // Draw line at bottom of text line
+			gfx.drawLine(0, lineY, getWidth(), lineY);
 		}
 	} //}}}
 

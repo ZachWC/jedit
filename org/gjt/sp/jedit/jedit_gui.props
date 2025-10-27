@@ -926,6 +926,10 @@ view.antiAlias=subpixel HRGB
 # Fancy Java2D stuff
 view.fracFontMetrics=false
 
+# Notepad-like style
+view.notepadStyle=false
+view.notepadStyleColor=#87CEEB
+
 #}}}
 
 #{{{ File System Browser panes

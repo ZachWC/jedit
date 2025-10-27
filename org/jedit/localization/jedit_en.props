@@ -1860,6 +1860,8 @@ options.textarea.completeFromAllBuffers=Complete words from all open buffers (de
     to limit search to currently visible buffers)
 options.textarea.insertCompletionWithDigit=Complete word by typing corresponding digit (otherwise, digit is considered part of the word)
 options.textarea.lineSpacing.label=Extra vertical line spacing (in pixels):
+options.textarea.notepadStyle=Enable Notepad-like style
+options.textarea.notepadStyleColor=Notepad line color:
 #}}}
 
 #{{{ Tool Bar pane

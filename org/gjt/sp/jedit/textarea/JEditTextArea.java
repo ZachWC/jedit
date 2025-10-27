@@ -71,6 +71,8 @@ public class JEditTextArea extends TextArea
 		this.view = view;
 		setRightClickPopupEnabled(true);
 		painter.setLineExtraSpacing(jEdit.getIntegerProperty("options.textarea.lineSpacing", 0));
+		painter.setNotepadStyleEnabled(jEdit.getBooleanProperty("view.notepadStyle", false));
+		painter.setNotepadStyleColor(jEdit.getColorProperty("view.notepadStyleColor", new java.awt.Color(0x87CEEB)));
 		new PageBreakExtension(this);
 		EditBus.addToBus(this);
 	} //}}}
@@ -490,5 +492,7 @@ public class JEditTextArea extends TextArea
 	public void handlePropertiesChanged(PropertiesChanged msg)
 	{
 		painter.setLineExtraSpacing(jEdit.getIntegerProperty("options.textarea.lineSpacing", 0));
+		painter.setNotepadStyleEnabled(jEdit.getBooleanProperty("view.notepadStyle", false));
+		painter.setNotepadStyleColor(jEdit.getColorProperty("view.notepadStyleColor", new java.awt.Color(0x87CEEB)));
 	} //}}}
 }
